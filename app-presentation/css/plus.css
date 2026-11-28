@@ -1,0 +1,122 @@
+/* Andalusia app presentation — #plus: Andalusia Plus and Play & earn (ticket 004).
+   Part 1 reuses the phone, the wipe line, the text column and the index of #layers (.l-pin, .l-stage, .l-phone, .l-div, .l-col, .l-item,
+   .l-index in more.css); only what is new is here. Same rules: transform and opacity per frame, the app's tokens, bronze = yours. */
+
+.plus { overflow: clip; }
+.pl-run { position: relative; height: 620vh; }                      /* js sets the real height */
+
+/* the member card, lifted off the glass; it turns about its long axis and shows the next metal */
+.pl-card { position: absolute; z-index: 12; visibility: hidden; will-change: transform; transform-origin: 50% 50%; }
+.pl-card-in { position: absolute; inset: 0; overflow: hidden; box-shadow: 0 0 0 1px rgba(233, 211, 176, 0.34); }
+.pl-card-in img { position: absolute; width: 390px; height: 844px; max-width: none; }
+.pl-card-sh { position: absolute; inset: 0; opacity: 0; will-change: opacity; box-shadow: 0 46px 60px -22px rgba(3, 8, 5, 0.85), 0 18px 26px -14px rgba(3, 8, 5, 0.6); }
+
+/* inside | outside: the split under the line of the second beat */
+.pl-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 30em; }
+.pl-split div { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 7px; padding: 16px 16px 18px; border-radius: 24px; background: rgba(251, 244, 232, 0.06); box-shadow: inset 0 0 0 1px rgba(233, 211, 176, 0.22); }
+.pl-split div + div { background: rgba(201, 160, 99, 0.12); box-shadow: inset 0 0 0 1px rgba(201, 160, 99, 0.42); }
+.pl-split b { flex: 1 1 100%; margin-bottom: 4px; font: 600 11px/1.3 var(--font); letter-spacing: 0.16em; text-transform: uppercase; color: var(--bronze-400); }
+.pl-split span { display: inline-flex; align-items: center; height: 32px; padding: 0 13px; border-radius: 999px; font: 600 13px/1 var(--font); color: var(--cream); background: rgba(251, 244, 232, 0.08); box-shadow: inset 0 0 0 1px rgba(251, 244, 232, 0.16); white-space: nowrap; }
+.plus .l-item h3 { max-width: 14em; }
+.plus .l-item .k .ar { white-space: nowrap; }
+
+/* ================================================================ Play & earn (in the flow) */
+.pp { position: relative; padding: clamp(70px, 11vh, 130px) var(--pad) clamp(90px, 14vh, 170px); }
+.pp-head { display: flex; flex-direction: column; gap: 20px; max-width: 760px; margin-bottom: clamp(36px, 6vh, 64px); }
+.pp-grid { display: grid; grid-template-columns: minmax(340px, 430px) minmax(0, 1fr); gap: clamp(28px, 4.4vw, 80px); align-items: start; }
+
+/* the wheel panel: the app's dark card */
+.pp-wheel { position: relative; padding: 22px 22px 20px; border-radius: 36px; display: flex; flex-direction: column; align-items: center; text-align: center;
+  background: radial-gradient(120% 80% at 50% 0%, rgba(94, 127, 99, 0.3) 0%, rgba(94, 127, 99, 0) 60%), linear-gradient(180deg, rgba(251, 244, 232, 0.08) 0%, rgba(251, 244, 232, 0.03) 100%);
+  box-shadow: inset 0 0 0 1px rgba(233, 211, 176, 0.26), inset 0 1.5px 0 rgba(251, 244, 232, 0.16), 0 50px 90px -50px rgba(3, 8, 5, 0.8); }
+.pp-top { align-self: stretch; display: flex; align-items: center; justify-content: space-between; }
+.pp-k { font: 600 11px/1 var(--font); letter-spacing: 0.2em; text-transform: uppercase; color: var(--bronze-400); }
+.pp-pill { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 11px; border-radius: 999px; background: rgba(251, 244, 232, 0.08); box-shadow: inset 0 0 0 1px rgba(233, 211, 176, 0.3); }
+.pp-pill img { width: 14px; height: 16px; }
+.pp-pill b { font: 600 15px/1 var(--font); letter-spacing: -0.01em; color: var(--cream); min-width: 3.1em; text-align: right; }
+.pp-title { margin-top: 20px; font: 600 clamp(22px, 1.9vw, 28px)/1.15 var(--font); letter-spacing: -0.03em; color: var(--cream); }
+.pp-sub { margin-top: 7px; min-height: 1.5em; font: 500 14px/1.5 var(--font); color: var(--on-dark-2); }
+.pp-box { position: relative; width: min(100%, 330px); aspect-ratio: 1 / 1; margin: 26px auto 22px; -webkit-user-select: none; user-select: none; }
+.pp-rim, .pp-disc, .pp-glass { position: absolute; border-radius: 50%; display: block; }
+.pp-rim { inset: 0; filter: drop-shadow(0 16px 20px rgba(3, 8, 5, 0.55)); }
+.pp-disc { inset: 6.2%; will-change: transform; }
+.pp-glass { inset: 6.2%; pointer-events: none; background: radial-gradient(90% 70% at 32% 10%, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0) 52%), radial-gradient(closest-side, rgba(0, 0, 0, 0) 78%, rgba(0, 0, 0, 0.32) 100%); }
+.pp-hub { position: absolute; inset: 37.5%; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 35% 28%, #3b5c41, #14251a 70%); box-shadow: 0 0 0 2px #d1aa73, 0 0 0 3.4px rgba(0, 0, 0, 0.35), 0 6px 14px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+.pp-hub img { width: 50%; height: 57%; }
+.pp-pointer { position: absolute; left: 50%; top: -3.6%; width: 9.6%; height: 13.44%; margin-left: -4.8%; transform-origin: 50% 33%; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45)); will-change: transform; z-index: 2; }
+/* the result, over the hub, when the wheel has stopped */
+.pp-won { position: absolute; z-index: 3; left: 50%; top: 50%; width: 46%; height: 46%; margin: -23% 0 0 -23%; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: radial-gradient(circle at 35% 28%, #3b5c41, #14251a 72%); box-shadow: 0 0 0 2px #d1aa73, 0 0 0 7px rgba(209, 170, 115, 0.22), 0 18px 34px -8px rgba(0, 0, 0, 0.7); opacity: 0; transform: scale(0.5); transition: opacity 0.35s var(--ease), transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1); pointer-events: none; }
+.pp-won b { font: 600 clamp(30px, 2.6vw, 40px)/1 var(--font); letter-spacing: -0.04em; color: #f3e3c8; }
+.pp-won small { font: 600 11px/1 var(--font); letter-spacing: 0.08em; color: rgba(243, 227, 200, 0.8); }
+.pp-wheel[data-s="done"] .pp-won { opacity: 1; transform: scale(1); transition-delay: 0.15s; }
+.pp-spin { align-self: stretch; height: 58px; border-radius: 999px; font: 600 16.5px/1 var(--font); color: var(--cream); background: linear-gradient(180deg, #3d5f48 0%, #264531 100%); box-shadow: 0 18px 30px -14px rgba(3, 8, 5, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 0 0 1px rgba(233, 211, 176, 0.2); transition: transform 0.16s var(--ease), opacity 0.3s var(--ease), background 0.3s var(--ease); }
+.pp-spin:active { transform: scale(0.96); }
+.pp-spin:disabled { cursor: default; color: var(--on-dark-2); background: rgba(251, 244, 232, 0.08); box-shadow: inset 0 0 0 1px rgba(251, 244, 232, 0.16); }
+.pp-fair { margin-top: 14px; font: 500 12px/1.5 var(--font); color: var(--on-dark-3); }
+.pp-again { margin-left: 6px; font: 600 12px/1.5 var(--font); color: var(--bronze-400); text-decoration: underline; text-underline-offset: 3px; }
+.pp-again[hidden] { display: none; }
+
+/* the three games */
+.pp-games { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.2vw, 40px); }
+.pp-game { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.pp-shot { position: relative; width: 100%; max-width: 250px; aspect-ratio: 414 / 868; }
+.pp-shot .dev { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform: scale(var(--pp, 0.55)); box-shadow: inset 0 0 0 1.2px rgba(233, 211, 176, 0.5), inset 0 0 0 4px #0a100c, inset 0 0 0 5px rgba(255, 255, 255, 0.07), 0 70px 120px -40px rgba(3, 8, 5, 0.75), 0 30px 50px -30px rgba(3, 8, 5, 0.6); }
+.pp-game:nth-child(2) { margin-top: clamp(0px, 3.4vh, 44px); }
+.pp-game:nth-child(3) { margin-top: clamp(0px, 6.8vh, 88px); }
+.pp-tx { display: flex; flex-direction: column; gap: 8px; max-width: 250px; }
+.pp-tx h3 { font: 600 clamp(19px, 1.6vw, 24px)/1.2 var(--font); letter-spacing: -0.028em; color: var(--cream); }
+.pp-tx p:last-child { font: 500 14.5px/1.55 var(--font); color: var(--on-dark-2); }
+
+/* the chapter title stays on two lines in the text column */
+.plus .l-head .title { font-size: clamp(32px, 3.3vw, 50px); }
+.pl-split span { height: 30px; padding: 0 11px; font-size: 12.5px; }
+/* short laptop screens: the second beat carries the most text */
+@media (max-height: 800px) and (min-width: 761px) {
+  .plus .l-item.has-split .in { gap: 10px; transform: translateY(-36%); }
+  .plus .l-item.has-split h3 { font-size: clamp(21px, 2.1vw, 30px); }
+  .pl-split div { padding: 11px 12px 13px; gap: 6px; border-radius: 20px; }
+  .pl-split span { height: 26px; padding: 0 9px; font-size: 11.5px; }
+  .plus .l-item.has-split .note { font-size: 13.5px; }
+}
+
+/* ten sections: the dock keeps every name only on wide screens */
+@media (max-width: 1599px) {
+  .dock a { padding: 0 12px; }
+  .dock a:not(.on) span { display: none; }
+  .dock a:not(.on) b { font-size: 11.5px; opacity: 0.85; }
+  .dock a.on { padding: 0 16px; }
+}
+
+@media (max-width: 1100px) and (min-width: 761px) {
+  .pp-grid { grid-template-columns: minmax(0, 1fr); }
+  .pp-wheel { max-width: 430px; }
+}
+
+@media (max-width: 760px) {
+  .pl-split { gap: 8px; max-width: none; }
+  .pl-split div { padding: 9px 11px 10px; gap: 1px 5px; border-radius: 16px; }
+  .pl-split b { font-size: 9.5px; letter-spacing: 0.12em; margin-bottom: 2px; }
+  .pl-split span { height: auto; padding: 0; background: none; box-shadow: none; font: 500 11.5px/1.35 var(--font); }
+  .pl-split span:not(:last-child)::after { content: '\00b7'; margin-left: 5px; opacity: 0.6; }
+  .plus .l-item.has-split h3 { font-size: 17px; line-height: 1.12; }
+  .plus .l-item.has-split .note { display: none; }
+  .plus .l-item .k .ar { display: none; }
+
+  .pp { padding: 70px var(--pad) 120px; }
+  .pp-head { gap: 14px; margin-bottom: 30px; }
+  .pp-grid { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .pp-wheel { padding: 18px 18px 18px; border-radius: 30px; }
+  .pp-box { width: min(100%, 290px); margin: 20px auto 18px; }
+  .pp-games { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .pp-game { flex-direction: row; align-items: center; gap: 20px; }
+  .pp-game:nth-child(2), .pp-game:nth-child(3) { margin-top: 0; }
+  .pp-game:nth-child(2) { flex-direction: row-reverse; }
+  .pp-shot { flex: none; width: 46%; }
+  .pp-tx { flex: 1; min-width: 0; }
+  .pp-tx h3 { font-size: 19px; }
+  .pp-tx p:last-child { font-size: 13.5px; line-height: 1.5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-won, .pp-spin { transition: none; }
+}

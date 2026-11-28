@@ -11,13 +11,14 @@
 <link rel="stylesheet" href="css/stage.css">
 <link rel="stylesheet" href="css/sections.css">
 <link rel="stylesheet" href="css/more.css">
+<link rel="stylesheet" href="css/plus.css">
 </head>
 <body data-tone="dark" data-btone="dark">
 <!--
   Andalusia app presentation. Static, no libraries, no network; opens from file:// and from a sub-path.
   Layers, back to front:  .atmo (fixed dark light)  ·  .sheets (the cream sheets of the light sections, scroll with the page; built by js/engine.js from data-tone="light")  ·  .words  ·  .stage (fixed 3D phone, shared by the hero and the journey)  ·  main (sections, text)  ·  .top / .dock (chrome)
   URL switches:  ?static=1  intro finished, no smoothing (stills)   ·   ?capture=1  no clock of its own; driven by window.__site.frame(dtMs, scrollY)
-  Scripts are classic (file:// blocks modules). Order matters: data, engine, stage, try, features, layers, more, main.
+  Scripts are classic (file:// blocks modules). Order matters: data, engine, stage, try, features, plus, layers, more, main.
 -->
 
 <div class="boot" id="boot" aria-hidden="true"><img src="assets/brand/lockup.svg" alt="" width="228" height="51"><i></i></div>
@@ -33,7 +34,7 @@
 <header class="top">
   <a class="brand" href="#hero" aria-label="Andalusia Health, back to the start"><img src="assets/brand/lockup.svg" alt="Andalusia Health" width="228" height="51"></a>
   <nav class="dock" id="dock" aria-label="Sections"></nav>
-  <div class="count" aria-hidden="true"><b id="count-now">01</b><i></i><span id="count-all">09</span></div>
+  <div class="count" aria-hidden="true"><b id="count-now">01</b><i></i><span id="count-all">10</span></div>
 </header>
 <div class="progress" aria-hidden="true"><i id="progress"></i></div>
 
@@ -71,7 +72,7 @@
       <p class="lede rv" data-d="1.3">One app for the whole visit, from finding a doctor to the pharmacy. It is built as a working prototype, in Arabic and English, and you can tap it further down this page.</p>
       <ul class="facts rv" data-d="1.5">
         <li><b>264</b><span>named screens and states</span></li>
-        <li><b>13</b><span>new features</span></li>
+        <li><b>13 + 2</b><span>new features with Andalusia Plus</span></li>
         <li><b>6</b><span>layers over every screen</span></li>
       </ul>
     </div>
@@ -152,6 +153,55 @@
         </header>
         <div class="f-items" id="f-items"></div>
         <ol class="f-rail" id="f-rail"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ANDALUSIA PLUS — care that pays back (ticket 004; pinned: the card turns over, then the screen is wiped; then Play & earn with a live wheel) ============ -->
+  <section class="sec plus" id="plus" data-nav="Plus" data-tone="dark">
+    <div class="pl-run" id="pl-run">
+      <div class="l-pin">
+        <div class="l-stage" id="pl-stage" aria-hidden="true">
+          <div class="arch arch-ly"><i></i></div>
+          <div class="l-phone" id="pl-phone">
+            <div class="dev"><div class="dev-screen" id="pl-screen"></div></div>
+            <div class="l-div" id="pl-div"><i></i><b></b><span class="l-la" id="pl-la"></span><span class="l-lb" id="pl-lb"></span></div>
+            <div class="pl-card" id="pl-card"><i class="pl-card-sh"></i><div class="pl-card-in" id="pl-card-in"></div></div>
+          </div>
+          <p class="l-cap" id="pl-cap"></p>
+        </div>
+        <div class="l-col">
+          <header class="l-head">
+            <p class="eyebrow"><span>The loyalty programme</span></p>
+            <h2 class="title light">Andalusia Plus. <br><span class="soft">Care that pays back.</span></h2>
+          </header>
+          <div class="l-items" id="pl-items"></div>
+        </div>
+        <ol class="l-index" id="pl-index"></ol>
+      </div>
+    </div>
+
+    <div class="pp" id="play">
+      <header class="pp-head">
+        <p class="eyebrow" data-rise><span>Play &amp; earn</span></p>
+        <h2 class="title light" data-rise>Three small games. <br><span class="soft">One balance.</span></h2>
+        <p class="lede" data-rise>A daily spin, a scratch card after each visit and a seven-day health streak. Every point goes into the same Andalusia Plus card.</p>
+      </header>
+      <div class="pp-grid">
+        <div class="pp-wheel" id="pp-wheel" data-rise data-s="ready">
+          <div class="pp-top"><span class="pp-k">Daily spin</span><span class="pp-pill"><img src="assets/brand/plus_symbol_cream.svg" alt="" width="14" height="16"><b id="pp-bal">1,240</b></span></div>
+          <p class="pp-title" id="pp-title" aria-live="polite">Your free spin is ready</p>
+          <p class="pp-sub" id="pp-sub">Tap Spin to play.</p>
+          <div class="pp-box" id="pp-box">
+            <span class="pp-rim" id="pp-rim"></span><span class="pp-disc" id="pp-disc"></span><span class="pp-glass"></span>
+            <span class="pp-hub"><img src="assets/brand/plus_symbol_cream.svg" alt="" width="40" height="46"></span>
+            <span class="pp-pointer" id="pp-pointer"></span>
+            <span class="pp-won" id="pp-won"><b>+50</b><small>points</small></span>
+          </div>
+          <button type="button" class="pp-spin" id="pp-spin"><span>Spin</span></button>
+          <p class="pp-fair">One free spin a day. Points have no cash value. <button type="button" class="pp-again" id="pp-again" hidden>Reset the demo</button></p>
+        </div>
+        <ul class="pp-games" id="pp-games"></ul>
       </div>
     </div>
   </section>
@@ -331,9 +381,9 @@
         <div class="p-body">
           <p class="s-k">Proposal 01 · Compensation points</p>
           <p class="p-num">15<small>min</small><span>or</span>50<small>points</small></p>
-          <h3>Seen within 15 minutes of your time, or 50 points land in your wallet by themselves.</h3>
+          <h3>Seen within 15 minutes of your time, or 50 points land in Andalusia Plus by themselves.</h3>
           <dl>
-            <dt>Where it shows</dt><dd>Your time is kept, the live visit, the wallet and its history, the points on Home.</dd>
+            <dt>Where it shows</dt><dd>Your time is kept, the live visit, Andalusia Plus and its history, the points on Home.</dd>
             <dt>Operations must decide</dt>
             <dd><ul><li>Whether to promise a waiting time at all</li><li>The threshold: 15 minutes</li><li>The amount: 50 points</li><li>Which clinics</li><li>How the wait is measured</li></ul></dd>
           </dl>
@@ -380,6 +430,7 @@
 <script src="js/stage.js"></script>
 <script src="js/try.js"></script>
 <script src="js/features.js"></script>
+<script src="js/plus.js"></script>
 <script src="js/layers.js"></script>
 <script src="js/more.js"></script>
 <script src="js/main.js"></script>

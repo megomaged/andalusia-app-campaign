@@ -75,6 +75,35 @@ window.SITE = {
       line: 'A travel health checklist, a medical card in English and Arabic, and medicine times that follow Ramadan.', from: 'All services, and Medications' }
   ],
 
+  /* #plus — Andalusia Plus (ticket 004; facts: ../10_redesign_film/11_figma/ANDALUSIA_PLUS.md). One phone, English screens. `states`: [screen file, label].
+     `flips`: how many of the first changes are the member card turning over (the rest are wipes). `card`: the member card on the screen. */
+  plus: {
+    card: [16, 186, 358, 226, 26],
+    beats: [
+      { id: 'card', name: 'The member card', short: 'Card', ar: 'أندلسية بلس', dir: 1, flips: 2,
+        line: 'One card, three levels.',
+        note: 'Basic, Gold and Platinum are shown as bronze, gold and platinum foil. The card carries the balance, the progress to the next level and the member number, in light and in dark.',
+        states: [['plus_card_en', 'Basic'], ['plus_card_gold_en', 'Gold'], ['plus_card_platinum_en', 'Platinum'], ['plus_card_dark_en', 'Dark']] },
+      { id: 'where', name: 'Inside and outside', short: 'Where', ar: 'داخل أندلسية وخارجها', dir: -1,
+        line: 'Earn and redeem inside Andalusia, and with partners outside the hospital.',
+        split: [['Inside Andalusia', ['Visits', 'Lab &amp; radiology', 'Pharmacy', 'Inpatient']], ['Outside the hospital', ['Restaurants', 'Caf\u00e9s', 'Gyms', 'Services']]],
+        note: 'The partner names in the prototype are invented examples.',
+        states: [['plus_inside_en', 'Inside Andalusia'], ['plus_partners_en', 'Outside the hospital'], ['plus_partner_en', 'A partner']] },
+      { id: 'show', name: 'Show my card', short: 'Show', ar: 'بطاقتي', dir: 1,
+        line: 'One card to show, one history for both.',
+        note: 'The card opens with a QR code and the member number, at Andalusia or at any partner. Hospital points and partner points sit in the same history.',
+        states: [['plus_partner_en', 'A partner'], ['plus_show_card_en', 'Show my card'], ['plus_history_en', 'Points history']] }
+    ],
+    /* Play & earn: the three games (ANDALUSIA_PLUS.md, ticket 014). The wheel on the page has the app's eight segments and stops on the
+       account holder's first result in the prototype (50 points); 1,240 is the prototype's dummy balance. */
+    games: [
+      { screen: 'play_spin_won_en', name: 'Daily spin', line: 'Eight segments and one free spin a day. Tap Spin or flick the wheel.' },
+      { screen: 'play_scratch_revealed_en', name: 'Scratch card', line: 'One card after every visit. Rub it with a finger, or tap \u201cReveal it for me\u201d.' },
+      { screen: 'play_streak_en', name: 'Health streak', line: 'Seven days. Check in, or take all of today\u2019s doses. Day 7 gives a bonus spin.' }
+    ],
+    wheel: { seg: [20, 5, 50, 'moon', 10, 'cup', 100, 5], land: 2, balance: 1240 }
+  },
+
   /* #layers — the six things that lie over every screen (FEATURES.md, ticket 012). Each step is one phone whose screen is wiped from one
      state to the next. `states`: [screen file, label, 'ar' when the label is Arabic]. `dir`: the way the wipe travels. */
   layers: [
